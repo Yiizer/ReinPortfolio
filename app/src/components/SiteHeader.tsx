@@ -14,18 +14,10 @@ const NAV = [
 export default function SiteHeader() {
   const pathname = usePathname();
   const [solid, setSolid] = useState(false);
-  const [hidden, setHidden] = useState(false);
 
+  // the bar always stays in place; it only gains a solid ground once the page has scrolled
   useEffect(() => {
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setSolid(y > 24);
-      // Hide while scrolling down past the first screen, show again on any scroll up.
-      setHidden(y > 240 && y > lastY + 2);
-      if (y < lastY - 2 || y <= 240) setHidden(false);
-      lastY = y;
-    };
+    const onScroll = () => setSolid(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -33,9 +25,9 @@ export default function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-300 ease-out ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ease-out ${
         solid ? "bg-ground" : "bg-transparent"
-      } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
+      }`}
     >
       <div className="frame flex h-14 items-center gap-4 sm:h-16 sm:gap-8">
         <Link

@@ -82,14 +82,15 @@ interface Pose {
   rz: number;
 }
 
-function layout(n: number, portrait: boolean, width: number): Pose[] {
+function layout(n: number, portrait: boolean, width: number, heights: number[]): Pose[] {
   const poses: Pose[] = [];
   for (let i = 0; i < n; i++) {
     const k = i - (n - 1) / 2;
+    const lift = Math.max(0, heights[i] / 2 + 0.4 - 1.1);
     if (portrait) {
       poses.push({
         x: k * width * 0.27,
-        y: 1.05 - Math.abs(k) * 0.07,
+        y: 1.05 - Math.abs(k) * 0.07 + lift,
         z: -Math.abs(k) * 0.3,
         ry: -k * 0.2,
         rz: -k * 0.035,
@@ -98,7 +99,7 @@ function layout(n: number, portrait: boolean, width: number): Pose[] {
       const R = 7.5;
       const Zc = 6.6;
       const th = k * 0.335;
-      poses.push({ x: R * Math.sin(th), y: 1.1, z: Zc - R * Math.cos(th), ry: -th, rz: 0 });
+      poses.push({ x: R * Math.sin(th), y: 1.1 + lift, z: Zc - R * Math.cos(th), ry: -th, rz: 0 });
     }
   }
   return poses;
@@ -341,7 +342,7 @@ export async function createScreensScene(canvas: HTMLCanvasElement, opts: Screen
   function placeCamera() {
     const aspect = width / height;
     portrait = aspect < 0.95 || width < 640;
-    poses = layout(panels.length, portrait, W);
+    poses = layout(panels.length, portrait, W, panels.map((p) => p.h));
     camera.aspect = aspect;
     camera.fov = portrait ? 34 : 28;
     const vfov = THREE.MathUtils.degToRad(camera.fov);
@@ -350,9 +351,16 @@ export async function createScreensScene(canvas: HTMLCanvasElement, opts: Screen
       ? W * 0.27 * (panels.length - 1) + W * 1.25
       : 2 * 7.5 * Math.sin(0.335 * ((panels.length - 1) / 2)) + W * 1.1;
     const share = portrait ? 0.92 : aspect < 1.35 ? 0.92 : 0.9;
-    const dist = THREE.MathUtils.clamp(span / 2 / (Math.tan(hfov / 2) * share), 5, 30);
-    // keep the screens in the upper-middle of the hero; the headline owns the bottom
-    target.set(0, portrait ? 1.0 : 0.72, portrait ? -0.1 : -0.4);
+    const byWidth = span / 2 / (Math.tan(hfov / 2) * share);
+    // the band also has to hold the screens' height plus room for the labels under them
+    const tallest = Math.max(...panels.map((p) => p.h)) * 1.08;
+    // a single object (the About portrait) is the whole scene, so it may fill more of the band
+    const heightShare = panels.length === 1 ? (portrait ? 0.74 : 0.7) : portrait ? 0.62 : 0.7;
+    const byHeight = tallest / 2 / (Math.tan(vfov / 2) * heightShare);
+    const dist = THREE.MathUtils.clamp(Math.max(byWidth, byHeight), 5, 30);
+    // aim a little below the screens so they sit high in the band and the labels fit underneath
+    const centre = Math.max(...poses.map((p) => p.y));
+    target.set(0, centre - (portrait ? 0.08 : 0.18), portrait ? -0.1 : -0.4);
     baseCam.copy(camDir).multiplyScalar(dist).add(target);
     camera.updateProjectionMatrix();
   }
