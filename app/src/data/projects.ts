@@ -4,7 +4,6 @@ export interface Screenshot {
 }
 
 export interface Project {
-  id: string;
   slug: string;
   name: string;
   subtitle: string;
@@ -22,7 +21,6 @@ export interface Project {
 
 export const ALL_PROJECTS: Project[] = [
   {
-    id: "01",
     slug: "artisan-pos",
     name: "Coffee Shop POS",
     subtitle: "Internal ordering & point-of-sale system",
@@ -59,7 +57,6 @@ export const ALL_PROJECTS: Project[] = [
     ],
   },
   {
-    id: "02",
     slug: "salo-sa-antipolo",
     name: "Salo sa Antipolo",
     subtitle: "Restaurant ordering system — waiter, cashier & admin",
@@ -97,7 +94,6 @@ export const ALL_PROJECTS: Project[] = [
     ],
   },
   {
-    id: "03",
     slug: "clover-industrial",
     name: "Clover Industrial",
     subtitle: "Business website & equipment catalog",
@@ -111,7 +107,6 @@ export const ALL_PROJECTS: Project[] = [
     type: "Marketing & Catalog",
   },
   {
-    id: "04",
     slug: "ar-arduino-thesis",
     name: "AR + Arduino Simulation",
     subtitle: "Augmented reality hardware circuit simulator",
@@ -153,7 +148,6 @@ export const ALL_PROJECTS: Project[] = [
     ],
   },
   {
-    id: "05",
     slug: "walldr",
     name: "Walldr",
     subtitle: "Personal wall & digital gifting application",
@@ -167,7 +161,6 @@ export const ALL_PROJECTS: Project[] = [
     type: "Social Platform",
   },
   {
-    id: "06",
     slug: "grindon",
     name: "GrindOn",
     subtitle: "E-commerce storefront for custom teamwear",

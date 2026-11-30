@@ -504,7 +504,7 @@ function ProjectPanel({
             Open the live site
           </ArrowButton>
         ) : (
-          <ArrowButton href="/works" tone="soft">
+          <ArrowButton href={`/works#${p.slug}`} tone="soft">
             See it on the Work page
           </ArrowButton>
         )}

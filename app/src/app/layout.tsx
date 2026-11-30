@@ -95,7 +95,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: riseScript }} />
       </head>
-      <body className="min-h-screen bg-ground text-ink font-sans">
+      <body className="min-h-[100svh] bg-ground text-ink font-sans">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-copper focus:px-4 focus:py-2 focus:text-ground"

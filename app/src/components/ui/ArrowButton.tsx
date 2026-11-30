@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
   The site's one button: a full-round pill with the label on the left and a
   round "well" on the right holding an arrow. On hover the arrow leaves
   through the corner it points to and a second one slides in behind it.
+  Pass `href` for a link; leave it out for a <button> (forms, actions).
 */
 
 type Tone = "solid" | "soft" | "band";
@@ -31,19 +32,24 @@ const MOVE: Record<Icon, { out: string; in: string }> = {
   down: { out: "group-hover:translate-y-[140%]", in: "-translate-y-[140%] group-hover:translate-y-0" },
 };
 
-interface Props {
-  href: string;
+interface Common {
   children: ReactNode;
   tone?: Tone;
   icon?: Icon;
-  external?: boolean;
   className?: string;
 }
 
-export default function ArrowButton({ href, children, tone = "solid", icon = "right", external, className = "" }: Props) {
+type Props = Common &
+  (
+    | { href: string; external?: boolean; type?: never; disabled?: never; onClick?: never }
+    | { href?: undefined; external?: never; type?: "button" | "submit"; disabled?: boolean; onClick?: () => void }
+  );
+
+export default function ArrowButton(props: Props) {
+  const { children, tone = "solid", icon = "right", className = "" } = props;
   const t = TONES[tone];
   const m = MOVE[icon];
-  const cls = `group inline-flex h-12 items-center gap-4 rounded-full pl-6 pr-1.5 text-[15px] font-medium transition-[background-color,transform] duration-300 active:scale-[0.98] ${t.body} ${className}`;
+  const cls = `group inline-flex h-12 items-center gap-4 rounded-full pl-6 pr-1.5 text-[15px] font-medium transition-[background-color,transform,opacity] duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 ${t.body} ${className}`;
   const arrow = (extra: string) => (
     <svg
       viewBox="0 0 16 16"
@@ -68,6 +74,14 @@ export default function ArrowButton({ href, children, tone = "solid", icon = "ri
     </>
   );
 
+  if (props.href === undefined) {
+    return (
+      <button type={props.type ?? "button"} disabled={props.disabled} onClick={props.onClick} className={cls}>
+        {inner}
+      </button>
+    );
+  }
+  const { href, external } = props;
   if (external || href.startsWith("mailto:")) {
     return (
       <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>

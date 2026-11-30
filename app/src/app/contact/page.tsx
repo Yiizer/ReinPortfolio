@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Contact from "@/components/Contact";
+import ContactForm from "@/components/contact/ContactForm";
+import CopyEmail from "@/components/home/CopyEmail";
+import ArrowButton from "@/components/ui/ArrowButton";
 import Footer from "@/components/Footer";
-import ScrambleText from "@/components/ScrambleText";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -11,29 +13,59 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="relative min-h-screen pt-24 sm:pt-28 pb-16">
-      <main className="max-w-5xl mx-auto px-6 sm:px-8 space-y-12">
-        <header className="space-y-4 max-w-2xl border-b border-border pb-10">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent font-semibold">
-              <ScrambleText text="DIRECT INQUIRIES // 2026" />
-            </span>
+    <>
+      <main id="main" className="pt-32 md:pt-44">
+        <div className="frame grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div>
+            <h1 className="display text-[clamp(64px,11vw,184px)] text-ink" data-rise>
+              Contact
+            </h1>
+            <p className="mt-8 max-w-[30rem] text-[clamp(20px,1.8vw,24px)] leading-[1.4] text-ink" data-rise style={{ ["--rise-i" as string]: 1 }}>
+              Open to junior software roles, contracts and good questions. Write a message here or email me directly.
+            </p>
+
+            <div className="mt-12" data-rise style={{ ["--rise-i" as string]: 2 }}>
+              <h2 className="text-[15px] text-ink-soft">Email</h2>
+              <p className="mt-1 break-all text-[clamp(20px,1.9vw,26px)] font-semibold text-ink">{CONTACT_EMAIL}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <ArrowButton href={`mailto:${CONTACT_EMAIL}`} icon="up-right">
+                  Open in your email app
+                </ArrowButton>
+                <CopyEmail className="text-ink-soft hover:text-ink" />
+              </div>
+            </div>
+
+            <div className="mt-12" data-rise style={{ ["--rise-i" as string]: 3 }}>
+              <h2 className="text-[15px] text-ink-soft">Elsewhere</h2>
+              <ul className="mt-2">
+                {SOCIAL_LINKS.map((s) => (
+                  <li key={s.name}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex items-center justify-between gap-4 rounded-[14px] py-3 text-[clamp(22px,2vw,28px)] font-semibold text-ink transition-colors hover:text-copper-hi"
+                    >
+                      {s.name}
+                      <span
+                        aria-hidden
+                        className="text-[20px] text-ink-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-copper-hi"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl text-text-main font-normal tracking-tight">
-            Get in touch.
-          </h1>
-          <p className="text-text-muted text-base sm:text-lg leading-relaxed">
-            Available for full-time opportunities, engineering contracts, and technical consulting. Submit a message below or email directly.
-          </p>
-        </header>
 
-        <Contact />
+          <div className="rounded-[24px] bg-ground-raised p-5 sm:p-8 lg:mt-4 lg:self-start lg:p-10" data-rise style={{ ["--rise-i" as string]: 2 }}>
+            <ContactForm />
+          </div>
+        </div>
       </main>
-
-      <div className="mt-24">
-        <Footer />
-      </div>
-    </div>
+      <Footer />
+    </>
   );
 }
