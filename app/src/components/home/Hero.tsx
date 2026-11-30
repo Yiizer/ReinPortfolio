@@ -7,7 +7,7 @@ import ArrowButton from "@/components/ui/ArrowButton";
 import { STAGE, STAGE_SELECT_EVENT } from "@/data/stage";
 import { CONTACT_EMAIL } from "@/data/site";
 
-const FACTS = ["7 projects built", "A POS in daily use at a coffee shop", "Building a franchising workflow for a client"];
+const FACTS = ["7 projects built", "A POS in daily use at a coffee shop", "Building a franchising system for RMC2"];
 
 export default function Hero() {
   const screens = STAGE.map((s) => ({
