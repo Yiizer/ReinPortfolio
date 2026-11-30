@@ -355,7 +355,7 @@ export async function createScreensScene(canvas: HTMLCanvasElement, opts: Screen
     // the band also has to hold the screens' height plus room for the labels under them
     const tallest = Math.max(...panels.map((p) => p.h)) * 1.08;
     // a single object (the About portrait) is the whole scene, so it may fill more of the band
-    const heightShare = panels.length === 1 ? (portrait ? 0.74 : 0.84) : portrait ? 0.62 : 0.7;
+    const heightShare = panels.length === 1 ? (portrait ? 0.74 : 0.7) : portrait ? 0.62 : 0.7;
     const byHeight = tallest / 2 / (Math.tan(vfov / 2) * heightShare);
     const dist = THREE.MathUtils.clamp(Math.max(byWidth, byHeight), 5, 30);
     // aim a little below the screens so they sit high in the band and the labels fit underneath
