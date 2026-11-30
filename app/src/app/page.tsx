@@ -1,23 +1,21 @@
-import Hero from "@/components/Hero";
-import FeaturedProjects from "@/components/FeaturedProjects";
-import AboutTeaser from "@/components/AboutTeaser";
-import ContactCTA from "@/components/ContactCTA";
-import SignalRail from "@/components/SignalRail";
+import Hero from "@/components/home/Hero";
+import WorkStage from "@/components/home/WorkStage";
+import AlsoBuilt from "@/components/home/AlsoBuilt";
+import SpecSheet from "@/components/home/SpecSheet";
+import ContactBand from "@/components/home/ContactBand";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen">
-      {/* Scroll indicator for large viewports */}
-      <SignalRail />
-
-      <main className="relative z-10 w-full">
+    <>
+      <main id="main">
         <Hero />
-        <FeaturedProjects />
-        <AboutTeaser />
-        <ContactCTA />
-        <Footer />
+        <WorkStage />
+        <AlsoBuilt />
+        <SpecSheet />
+        <ContactBand />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
