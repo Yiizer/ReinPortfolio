@@ -28,10 +28,10 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="frame relative flex flex-col gap-10 pb-16 md:grid md:h-[100svh] md:min-h-[720px] md:max-h-[1100px] md:grid-cols-[1fr_minmax(300px,360px)] md:grid-rows-[auto_minmax(0,1fr)_auto] md:gap-x-16 md:gap-y-0 md:pb-10 md:pt-24"
+      className="frame relative flex flex-col gap-10 pb-16 md:grid md:min-h-[100svh] md:grid-cols-[1fr_minmax(300px,360px)] md:grid-rows-[auto_auto_auto] md:gap-x-16 md:gap-y-0 md:pb-12 md:pt-24"
     >
       {/* The screens get their own band between the top line and the headline, so nothing ever sits on them. */}
-      <div className="fade-bottom relative -mx-[var(--margin)] h-[42svh] min-h-[300px] md:col-span-2 md:row-start-2 md:my-2 md:h-auto md:min-h-0">
+      <div className="fade-bottom relative -mx-[var(--margin)] h-[42svh] min-h-[300px] md:col-span-2 md:row-start-2 md:my-2 md:h-[clamp(400px,50svh,680px)] md:min-h-0">
         <ScreensCanvas screens={screens} onSelect={select} />
       </div>
 

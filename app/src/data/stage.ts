@@ -8,8 +8,8 @@ export interface Focus {
 }
 
 /**
- * One beat of a project's flow: a screen, what happens on it, and a camera
- * move from one point to another while the caption is read.
+ * One beat of a project's flow: a screen, what happens on it, and the part
+ * of the screen the camera settles on after showing it whole.
  */
 export interface FlowStep {
   src: string;
@@ -17,8 +17,7 @@ export interface FlowStep {
   height: number;
   title: string;
   text: string;
-  from: Focus;
-  to: Focus;
+  focus: Focus;
 }
 
 export interface StageProject {
@@ -50,8 +49,7 @@ export const STAGE: StageProject[] = [
         height: 963,
         title: "Sign in with a PIN",
         text: "Staff open the till with a four-digit PIN; managers can use a full login instead.",
-        from: { x: 50, y: 45, z: 1 },
-        to: { x: 50, y: 58, z: 1.7 },
+        focus: { x: 50, y: 58, z: 1.6 },
       },
       {
         src: "/projects/artisan/order-taking.png",
@@ -59,8 +57,7 @@ export const STAGE: StageProject[] = [
         height: 963,
         title: "Build the order",
         text: "Drinks and pastries are tapped in from a menu filtered by category.",
-        from: { x: 50, y: 50, z: 1 },
-        to: { x: 39, y: 33, z: 1.9 },
+        focus: { x: 39, y: 33, z: 1.6 },
       },
       {
         src: "/projects/artisan/order-taking.png",
@@ -68,8 +65,7 @@ export const STAGE: StageProject[] = [
         height: 963,
         title: "Name it, then take payment",
         text: "The ticket can carry the customer's name, and cash or GCash is chosen before confirming.",
-        from: { x: 66, y: 30, z: 1.9 },
-        to: { x: 66, y: 54, z: 2.1 },
+        focus: { x: 66, y: 54, z: 1.6 },
       },
       {
         src: "/projects/artisan/live-queue.png",
@@ -77,8 +73,7 @@ export const STAGE: StageProject[] = [
         height: 959,
         title: "Into the live queue",
         text: "Confirmed orders go straight to the kitchen queue: Received, Preparing, Ready, Completed.",
-        from: { x: 50, y: 40, z: 1 },
-        to: { x: 48, y: 15, z: 1.7 },
+        focus: { x: 48, y: 15, z: 1.6 },
       },
       {
         src: "/projects/artisan/menu-management.png",
@@ -86,8 +81,7 @@ export const STAGE: StageProject[] = [
         height: 962,
         title: "Stock, item by item",
         text: "Managers mark items and add-ons in or out of stock, and the till follows.",
-        from: { x: 50, y: 35, z: 1.15 },
-        to: { x: 62, y: 60, z: 1.8 },
+        focus: { x: 62, y: 60, z: 1.6 },
       },
       {
         src: "/projects/artisan/order-history.png",
@@ -95,8 +89,7 @@ export const STAGE: StageProject[] = [
         height: 964,
         title: "Close the day",
         text: "Sales are reviewed by day, week or month, split into cash and GCash.",
-        from: { x: 50, y: 50, z: 1 },
-        to: { x: 50, y: 38, z: 1.5 },
+        focus: { x: 50, y: 38, z: 1.5 },
       },
     ],
   },
@@ -112,8 +105,7 @@ export const STAGE: StageProject[] = [
         height: 960,
         title: "A waiter signs in",
         text: "Every waiter on the floor has their own account.",
-        from: { x: 50, y: 50, z: 1 },
-        to: { x: 50, y: 52, z: 1.5 },
+        focus: { x: 50, y: 52, z: 1.5 },
       },
       {
         src: "/projects/salo/table-management.png",
@@ -121,8 +113,7 @@ export const STAGE: StageProject[] = [
         height: 960,
         title: "Pick a table",
         text: "Each table shows whether it is free, seated, has an active order or has paid.",
-        from: { x: 50, y: 40, z: 1 },
-        to: { x: 26, y: 30, z: 1.8 },
+        focus: { x: 26, y: 30, z: 1.6 },
       },
       {
         src: "/projects/salo/menu-ordering.png",
@@ -130,8 +121,7 @@ export const STAGE: StageProject[] = [
         height: 960,
         title: "Order at the table",
         text: "Dishes are added from the menu and the summary totals up as you go.",
-        from: { x: 18, y: 32, z: 2 },
-        to: { x: 90, y: 20, z: 2 },
+        focus: { x: 90, y: 20, z: 1.6 },
       },
       {
         src: "/projects/salo/cashier-payment.png",
@@ -139,8 +129,7 @@ export const STAGE: StageProject[] = [
         height: 960,
         title: "The cashier settles the bill",
         text: "Discounts, VAT and service charge are applied, then the receipt prints.",
-        from: { x: 89, y: 72, z: 1.9 },
-        to: { x: 11, y: 40, z: 1.9 },
+        focus: { x: 11, y: 40, z: 1.6 },
       },
       {
         src: "/projects/salo/admin-overview.png",
@@ -148,8 +137,7 @@ export const STAGE: StageProject[] = [
         height: 960,
         title: "The admin sees the floor live",
         text: "Active orders, occupied tables and today's revenue in one view.",
-        from: { x: 45, y: 30, z: 1.1 },
-        to: { x: 90, y: 45, z: 2 },
+        focus: { x: 90, y: 45, z: 1.6 },
       },
       {
         src: "/projects/salo/admin-billing.png",
@@ -157,8 +145,7 @@ export const STAGE: StageProject[] = [
         height: 960,
         title: "Every bill on record",
         text: "Completed orders with their totals and times, each with its receipt.",
-        from: { x: 50, y: 35, z: 1 },
-        to: { x: 50, y: 40, z: 1.4 },
+        focus: { x: 50, y: 40, z: 1.4 },
       },
     ],
   },
@@ -174,8 +161,7 @@ export const STAGE: StageProject[] = [
         height: 965,
         title: "Land on the storefront",
         text: "A shop for custom esports jerseys and teamwear.",
-        from: { x: 50, y: 45, z: 1 },
-        to: { x: 35, y: 42, z: 1.6 },
+        focus: { x: 35, y: 42, z: 1.6 },
       },
       {
         src: "/projects/grindon/product-catalog.png",
@@ -183,8 +169,7 @@ export const STAGE: StageProject[] = [
         height: 964,
         title: "Browse the line-up",
         text: "Every jersey with its price, straight from the product catalogue.",
-        from: { x: 50, y: 40, z: 1 },
-        to: { x: 50, y: 52, z: 1.4 },
+        focus: { x: 50, y: 52, z: 1.4 },
       },
       {
         src: "/projects/grindon/product-customizer.png",
@@ -192,8 +177,7 @@ export const STAGE: StageProject[] = [
         height: 964,
         title: "Choose a size",
         text: "Size and quantity are picked against the stock that is left.",
-        from: { x: 40, y: 45, z: 1.2 },
-        to: { x: 65, y: 72, z: 2.2 },
+        focus: { x: 65, y: 72, z: 1.6 },
       },
       {
         src: "/projects/grindon/shopping-cart.png",
@@ -201,8 +185,7 @@ export const STAGE: StageProject[] = [
         height: 966,
         title: "Check the cart",
         text: "The cart keeps every item, size and total, even after a refresh.",
-        from: { x: 50, y: 40, z: 1 },
-        to: { x: 50, y: 38, z: 1.6 },
+        focus: { x: 50, y: 38, z: 1.6 },
       },
       {
         src: "/projects/grindon/shipping-map-pin.png",
@@ -210,8 +193,7 @@ export const STAGE: StageProject[] = [
         height: 963,
         title: "Pin the delivery address",
         text: "Shoppers drop a pin on a map (Leaflet and OpenStreetMap) for delivery.",
-        from: { x: 50, y: 85, z: 1.6 },
-        to: { x: 50, y: 88, z: 2 },
+        focus: { x: 50, y: 88, z: 1.6 },
       },
       {
         src: "/projects/grindon/payment-checkout.png",
@@ -219,8 +201,7 @@ export const STAGE: StageProject[] = [
         height: 967,
         title: "Pay and place the order",
         text: "Cash on delivery, GCash or online banking, then one button to place it.",
-        from: { x: 50, y: 26, z: 1.8 },
-        to: { x: 50, y: 72, z: 1.8 },
+        focus: { x: 50, y: 72, z: 1.6 },
       },
       {
         src: "/projects/grindon/admin-orders.png",
@@ -228,8 +209,7 @@ export const STAGE: StageProject[] = [
         height: 973,
         title: "The shop ships it",
         text: "Admins see the order with its payment, then ship or decline it.",
-        from: { x: 80, y: 29, z: 2 },
-        to: { x: 88, y: 29, z: 2.2 },
+        focus: { x: 88, y: 29, z: 1.6 },
       },
     ],
   },

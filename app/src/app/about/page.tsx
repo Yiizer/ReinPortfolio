@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import AboutHero from "@/components/about/AboutHero";
 import Journey, { type Milestone } from "@/components/about/Journey";
 import ContactBand from "@/components/home/ContactBand";
 import Footer from "@/components/Footer";
@@ -86,40 +86,8 @@ const TOOLKIT = [
 export default function AboutPage() {
   return (
     <>
-      <main id="main" className="pt-32 md:pt-44">
-        <section aria-labelledby="about-title" className="frame grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-          <div className="relative aspect-[3/4] w-full max-w-[560px] overflow-hidden rounded-[24px] bg-ground-high" data-rise>
-            <Image
-              src="/profile.jpg"
-              alt="Rein Gavino sitting in an arched window"
-              fill
-              priority
-              sizes="(min-width: 1024px) 40vw, 92vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="flex flex-col lg:pt-4">
-            <h1 id="about-title" className="display text-[clamp(64px,9vw,152px)] text-ink" data-rise>
-              About
-            </h1>
-            <p className="mt-8 max-w-[34rem] text-[clamp(22px,2vw,28px)] leading-[1.35] text-ink" data-rise style={{ ["--rise-i" as string]: 1 }}>
-              I&apos;m Rein, a 4th-year Computer Engineering student in the Philippines. I build full-stack web apps
-              and the operational tools businesses run on.
-            </p>
-            <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-ink" data-rise style={{ ["--rise-i" as string]: 2 }}>
-              I don&apos;t like staying in one corner of software. I enjoy connecting all the parts: clean interfaces,
-              reliable transactional backends, and the documents, emails and approvals in between.
-            </p>
-            <dl className="mt-auto grid gap-3 pt-12 sm:grid-cols-2" data-rise style={{ ["--rise-i" as string]: 3 }}>
-              {FACTS.map((f) => (
-                <div key={f.label} className="rounded-[16px] bg-ground-raised p-4">
-                  <dt className="text-[14px] text-ink-soft">{f.label}</dt>
-                  <dd className="mt-1 text-[16px] font-medium leading-snug text-ink">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+      <main id="main">
+        <AboutHero facts={FACTS} />
 
         <section aria-labelledby="journey-title" className="frame pt-32 md:pt-48">
           <div className="grid gap-6 md:grid-cols-[1fr_minmax(300px,420px)] md:items-end md:gap-16">

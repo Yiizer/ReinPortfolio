@@ -15,7 +15,10 @@ export interface HeroScreen {
 
 interface Props {
   screens: HeroScreen[];
-  onSelect: (index: number) => void;
+  /** Called when a screen is picked. Leave it out for a purely decorative scene (no labels, no buttons). */
+  onSelect?: (index: number) => void;
+  /** Accessible description of a decorative scene. */
+  label?: string;
 }
 
 type Status = "loading" | "live" | "fallback";
@@ -52,7 +55,8 @@ function textureUrl(src: string) {
   return `/_next/image?url=${encodeURIComponent(src)}&w=1200&q=75`;
 }
 
-export default function ScreensCanvas({ screens, onSelect }: Props) {
+export default function ScreensCanvas({ screens, onSelect, label }: Props) {
+  const decorative = !onSelect;
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const targetRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -130,7 +134,7 @@ export default function ScreensCanvas({ screens, onSelect }: Props) {
           setHover(i);
           handle.setHover(i);
         }
-        wrap.style.cursor = i === null ? "" : "pointer";
+        wrap.style.cursor = i === null || !onSelectRef.current ? "" : "pointer";
       };
       let downAt: { x: number; y: number } | null = null;
       const onPickDown = (e: PointerEvent) => {
@@ -142,7 +146,7 @@ export default function ScreensCanvas({ screens, onSelect }: Props) {
         if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10) return;
         const p = local(e);
         const i = p ? handle.pick(p.x, p.y) : null;
-        if (i !== null) onSelectRef.current(i);
+        if (i !== null) onSelectRef.current?.(i);
       };
       window.addEventListener("pointermove", onHoverMove, { passive: true });
       wrap.addEventListener("pointerdown", onPickDown);
@@ -214,7 +218,11 @@ export default function ScreensCanvas({ screens, onSelect }: Props) {
   };
 
   return (
-    <div ref={wrapRef} className="absolute inset-0 touch-pan-y select-none">
+    <div
+      ref={wrapRef}
+      className="absolute inset-0 touch-pan-y select-none"
+      {...(decorative ? { role: "img", "aria-label": label } : {})}
+    >
       {/* Flat fan of the same screens: shown while the scene loads and when WebGL is unavailable. */}
       <div
         className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 [perspective:1600px] ${
@@ -222,6 +230,16 @@ export default function ScreensCanvas({ screens, onSelect }: Props) {
         }`}
         aria-hidden={status === "live"}
       >
+        {decorative ? (
+          <span
+            className="relative block h-[78%] overflow-hidden rounded-[14px] bg-[#16181b] p-[6px]"
+            style={{ aspectRatio: `${screens[0].width} / ${screens[0].height}` }}
+          >
+            <span className="relative block h-full w-full overflow-hidden rounded-[9px]">
+              <Image src={screens[0].src} alt="" fill sizes="40vw" className="object-cover" priority />
+            </span>
+          </span>
+        ) : (
         <ul className="flex w-[92%] max-w-[1080px] items-start justify-center md:w-[72%]">
           {screens.map((s, i) => {
             const k = i - (screens.length - 1) / 2;
@@ -233,7 +251,7 @@ export default function ScreensCanvas({ screens, onSelect }: Props) {
               >
                 <button
                   type="button"
-                  onClick={() => onSelect(i)}
+                  onClick={() => onSelect?.(i)}
                   tabIndex={status === "live" ? -1 : 0}
                   className="block w-full overflow-hidden rounded-[10px] bg-[#16181b] p-[5px] text-left"
                   aria-label={`${s.name}: show it in the projects`}
@@ -246,6 +264,7 @@ export default function ScreensCanvas({ screens, onSelect }: Props) {
             );
           })}
         </ul>
+        )}
       </div>
 
       <canvas
@@ -256,6 +275,7 @@ export default function ScreensCanvas({ screens, onSelect }: Props) {
       />
 
       {status === "live" &&
+        !decorative &&
         screens.map((s, i) => (
           <button
             key={s.src}
@@ -263,7 +283,7 @@ export default function ScreensCanvas({ screens, onSelect }: Props) {
               targetRefs.current[i] = el;
             }}
             type="button"
-            onClick={() => onSelect(i)}
+            onClick={() => onSelect?.(i)}
             onFocus={() => hoverScreen(i)}
             onBlur={() => hoverScreen(null)}
             aria-label={`${s.name}, ${s.type}: show it in the projects`}

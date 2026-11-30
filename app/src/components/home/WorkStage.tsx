@@ -7,13 +7,18 @@ import ArrowButton from "@/components/ui/ArrowButton";
 import { useReducedMotion } from "./useReducedMotion";
 
 /*
-  The projects stage plays each project as a short flow: one screen after
-  another, the camera drifting to the part that matters while its caption
-  is read, then on to the next step and the next project. Nothing is drawn
-  on the screenshots; the captions live under the stage and in the panel.
+  The projects stage plays each project as a short flow. Every step shows its
+  screen whole first, so it is clear where you are, then makes one slow move
+  into the part the caption is about and holds there. Then the next step,
+  then the next project. Nothing is drawn on the screenshots; the captions
+  live under the stage and in the panel.
 */
 
-const STEP_MS = 4600;
+const STEP_MS = 5600;
+/** How long each screen is shown whole before the camera moves in. */
+const HOLD_MS = 1100;
+/** How long the single move into the focus takes. */
+const MOVE_MS = 1500;
 const N = STAGE.length;
 
 interface Size {
@@ -326,7 +331,7 @@ export default function WorkStage() {
   );
 }
 
-/** One screen of a flow: fades in, then the camera drifts from `from` to `to` over the step. */
+/** One screen of a flow: fades in whole, then eases once into its focus and holds. */
 function Shot({
   step,
   alt,
@@ -344,23 +349,17 @@ function Shot({
   reduced: boolean;
   priority: boolean;
 }) {
-  const [arrived, setArrived] = useState(reduced);
+  const [focused, setFocused] = useState(false);
 
   useEffect(() => {
+    // reduced motion: the whole screen stays in view, with no camera move
     if (reduced) return;
-    // two frames: let the "from" framing paint before transitioning to "to"
-    let b = 0;
-    const a = requestAnimationFrame(() => {
-      b = requestAnimationFrame(() => setArrived(true));
-    });
-    return () => {
-      cancelAnimationFrame(a);
-      cancelAnimationFrame(b);
-    };
+    const t = setTimeout(() => setFocused(true), HOLD_MS);
+    return () => clearTimeout(t);
   }, [reduced]);
 
   const box = fit(stage, step.width, step.height, mobile);
-  const cam = cameraFor(stage, box, arrived || reduced ? step.to : step.from);
+  const cam = cameraFor(stage, box, focused && !reduced ? step.focus : { x: 50, y: 50, z: 1 });
 
   return (
     <div aria-hidden={leaving} className={`absolute inset-0 ${leaving ? "shot-out" : "shot-in"}`} style={{ zIndex: leaving ? 3 : 4 }}>
@@ -372,7 +371,7 @@ function Shot({
           className="relative h-full w-full origin-top-left"
           style={{
             transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`,
-            transition: arrived && !reduced ? `transform ${STEP_MS + 600}ms cubic-bezier(.45,0,.2,1)` : "none",
+            transition: focused && !reduced ? `transform ${MOVE_MS}ms cubic-bezier(.65,0,.35,1)` : "none",
           }}
         >
           <Image
