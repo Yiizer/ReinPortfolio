@@ -1,4 +1,4 @@
-import Link from "next/link";
+import ArrowButton from "@/components/ui/ArrowButton";
 
 const ROWS = [
   {
@@ -30,14 +30,11 @@ export default function SpecSheet() {
             I&apos;m a fourth-year Computer Engineering student in the Philippines. I work across the stack because
             the problems I like cross it.
           </p>
-          <Link
-            href="/about"
-            className="mt-8 inline-block bg-ground-high px-5 py-3 text-[15px] font-medium text-ink transition-colors hover:bg-line active:translate-y-px"
-            data-rise
-            style={{ ["--rise-i" as string]: 2 }}
-          >
-            More about me <span aria-hidden>→</span>
-          </Link>
+          <div className="mt-8" data-rise style={{ ["--rise-i" as string]: 2 }}>
+            <ArrowButton href="/about" tone="soft">
+              More about me
+            </ArrowButton>
+          </div>
         </div>
 
         <div className="overflow-x-auto" data-rise style={{ ["--rise-i" as string]: 2 }}>

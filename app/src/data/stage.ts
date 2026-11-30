@@ -27,7 +27,7 @@ function find(slug: string): Project {
   return p;
 }
 
-// Pin captions are drafts written from the screenshots; see the PR notes for review.
+// Feature captions (x/y mark where the stage camera zooms in) are drafts written from the screenshots.
 export const STAGE: StageProject[] = [
   {
     project: find("artisan-pos"),

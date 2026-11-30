@@ -31,10 +31,51 @@
   --accent-subtle: rgba(201, 138, 91, 0.12);
   --accent-border: rgba(201, 138, 91, 0.4);
 
+  --grid: rgba(236, 230, 220, 0.045);
+  /* The contact band keeps its copper field in both themes. */
+  --band: #c98a5b;
+  --band-ink: #111214;
+  --band-raised: #d69c70;
+
   --margin: clamp(20px, 3vw, 40px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: dark;
+}
+
+/*
+  Light: a cool stone ground (not cream), graphite ink, and a deeper copper
+  so accents keep their contrast on the pale ground. "-hi" means more
+  emphasis, so in light it is darker, not brighter.
+*/
+html.light {
+  --ground: #e9e8e5;
+  --ground-raised: #f4f3f1;
+  --ground-high: #dcdad5;
+  --line: #cbc8c1;
+  --ink: #141518;
+  --ink-soft: #4a4946;
+  --ink-faint: #77756f;
+  --copper: #9a5a2e;
+  --copper-hi: #7d4520;
+  --copper-deep: #c98a5b;
+  --led: #c27f12;
+  --grid: rgba(20, 21, 24, 0.06);
+  --accent-subtle: rgba(154, 90, 46, 0.1);
+  --accent-border: rgba(154, 90, 46, 0.35);
+
+  color-scheme: light;
+}
+
+/* Theme switch: the new theme opens as a circle from the toggle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 @theme inline {
@@ -53,6 +94,9 @@
   --color-ink-faint: var(--ink-faint);
   --color-copper: var(--copper);
   --color-copper-hi: var(--copper-hi);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-band-raised: var(--band-raised);
   --color-led: var(--led);
 
   --color-primary: var(--bg-primary);
@@ -173,8 +217,8 @@ html.can-animate [data-rise][data-in] {
 .stage {
   background-color: var(--ground-raised);
   background-image:
-    linear-gradient(rgba(236, 230, 220, 0.045) 1px, transparent 1px), /* taste-skill-ignore */
-    linear-gradient(90deg, rgba(236, 230, 220, 0.045) 1px, transparent 1px); /* taste-skill-ignore */
+    linear-gradient(var(--grid) 1px, transparent 1px), /* taste-skill-ignore */
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px); /* taste-skill-ignore */
   background-size: 56px 56px;
   background-position: center center;
 }

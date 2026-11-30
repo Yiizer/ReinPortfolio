@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CONTACT_EMAIL } from "@/data/site";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV = [
   { href: "/works", label: "Work" },
@@ -37,7 +37,7 @@ export default function SiteHeader() {
         solid ? "bg-ground" : "bg-transparent"
       } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
     >
-      <div className="frame flex h-14 items-center justify-between gap-6 sm:h-16">
+      <div className="frame flex h-14 items-center gap-4 sm:h-16 sm:gap-8">
         <Link
           href="/"
           className="text-[17px] font-semibold tracking-[-0.01em] text-ink transition-colors hover:text-copper-hi"
@@ -45,7 +45,7 @@ export default function SiteHeader() {
           Rein Gavino
         </Link>
 
-        <nav aria-label="Main" className="flex items-center gap-5 sm:gap-8">
+        <nav aria-label="Main" className="ml-auto flex items-center gap-4 sm:gap-8">
           {NAV.map((item) => {
             const active = pathname === item.href;
             return (
@@ -63,12 +63,7 @@ export default function SiteHeader() {
           })}
         </nav>
 
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
-          className="hidden bg-copper px-4 py-2 text-[15px] font-medium text-ground transition-colors hover:bg-copper-hi active:translate-y-px sm:inline-block"
-        >
-          Email me
-        </a>
+        <ThemeToggle />
       </div>
     </header>
   );

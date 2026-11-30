@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import RiseObserver from "@/components/RiseObserver";
+import { themeScript } from "@/components/themeScript";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -63,8 +64,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111214",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#111214" },
+    { media: "(prefers-color-scheme: light)", color: "#e9e8e5" },
+  ],
+  colorScheme: "dark light",
 };
 
 // Marks the page as animatable (unless reduced motion is on). RiseObserver
@@ -88,6 +92,7 @@ export default function RootLayout({
       className={`${archivo.variable} ${plexMono.variable} antialiased`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: riseScript }} />
       </head>
       <body className="min-h-screen bg-ground text-ink font-sans">
