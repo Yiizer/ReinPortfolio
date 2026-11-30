@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const FACTS = [
   { label: "Studying", value: "BS Computer Engineering, 4th year" },
   { label: "In daily use", value: "Artisan Coffee's POS and inventory" },
-  { label: "Building now", value: "RMC2's franchising system" },
+  { label: "Building now", value: "A franchising workflow for a client" },
   { label: "Looking for", value: "Junior software roles and contract work" },
 ];
 
@@ -54,7 +54,7 @@ const MILESTONES: Milestone[] = [
     stage: "The present",
     title: "In daily use, and growing",
     narrative:
-      "Artisan Coffee runs its counter on my POS every day, now with inventory built in. Alongside it I'm building RMC2's franchising system: inquiries, proposals, supervisor approvals and documents in one workflow. I'm finishing my degree on the way.",
+      "Artisan Coffee runs its counter on my POS every day, now with inventory built in. Alongside it I'm building a workflow system for a franchising company: inquiries, proposals, supervisor approvals and documents in one place. I'm finishing my degree on the way.",
     tools: ["Next.js", "TypeScript", "SQLite / PostgreSQL", "Document generation", "Email workflows"],
     highlight: "Software that people open every morning.",
   },

@@ -58,8 +58,8 @@ export const ALL_PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "rmc2-franchising",
-    name: "RMC2 Franchising System",
+    slug: "franchising-workflow",
+    name: "Franchising Workflow System",
     subtitle: "Inquiry-to-proposal workflow for a franchising company",
     blurb:
       "An internal system that takes a franchise inquiry from intake to a sent proposal. Staff pick up shared inquiries, autofill forms from Excel intake, generate Word and PDF proposals from approved templates and send them for supervisor review. Approved versions are frozen, emailed to the agent and kept in an audit history, with duplicate-client checks and notifications along the way.",
