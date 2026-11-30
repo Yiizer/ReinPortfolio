@@ -29,7 +29,7 @@ export const ALL_PROJECTS: Project[] = [
     role: "Designed and built it end to end: the order flow, database, inventory and the admin side.",
     status: "In daily use",
     featured: true,
-    thumbnail: "/projects/artisan/order-taking.png",
+    thumbnail: "/projects/artisan/till-stock.png",
     stack: ["Next.js (App Router)", "TypeScript", "PostgreSQL", "Prisma ORM", "Tailwind CSS"],
     href: "#",
     external: false,
@@ -48,12 +48,16 @@ export const ALL_PROJECTS: Project[] = [
         src: "/projects/artisan/pin-login.png",
       },
       {
-        title: "Menu & Stock Management (In-Stock Toggles for Items & Add-ons)",
-        src: "/projects/artisan/menu-management.png",
+        title: "The Till with Live Stock: Out-of-Stock Items Flagged",
+        src: "/projects/artisan/till-stock.png",
       },
       {
-        title: "Order History & Real-Time Sales Analytics",
-        src: "/projects/artisan/order-history.png",
+        title: "Menu Management with Recipe and Stock Status",
+        src: "/projects/artisan/menu-recipes.png",
+      },
+      {
+        title: "Profit & Order History: Revenue, Recipe Cost, Waste and Net Profit",
+        src: "/projects/artisan/profit-history.png",
       },
     ],
   },
@@ -105,6 +109,14 @@ export const ALL_PROJECTS: Project[] = [
         src: "/projects/salo/menu-ordering.png",
       },
       {
+        title: "Waiter Portal — Start Screen with the Waiter's Own Order Slips",
+        src: "/projects/salo/waiter-start.png",
+      },
+      {
+        title: "Waiter Portal — Order Slip with Items, Status and Mark as Served",
+        src: "/projects/salo/waiter-slip.png",
+      },
+      {
         title: "Cashier Portal — Payment Processing & Receipt Generation",
         src: "/projects/salo/cashier-payment.png",
       },
@@ -115,6 +127,14 @@ export const ALL_PROJECTS: Project[] = [
       {
         title: "Admin Dashboard — Billing & Transaction Records",
         src: "/projects/salo/admin-billing.png",
+      },
+      {
+        title: "Admin — Table Management with Assigned Waiters",
+        src: "/projects/salo/admin-tables.png",
+      },
+      {
+        title: "Admin — Menu with Availability, Servings Left and Hours",
+        src: "/projects/salo/admin-menu.png",
       },
     ],
   },
