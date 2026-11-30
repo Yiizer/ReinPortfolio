@@ -13,9 +13,9 @@ export default function Hero() {
   const screens = STAGE.map((s) => ({
     name: s.project.name,
     type: s.project.type,
-    src: s.shot,
-    width: s.width,
-    height: s.height,
+    src: s.cover,
+    width: s.coverWidth,
+    height: s.coverHeight,
   }));
 
   const select = (index: number) => {
@@ -28,56 +28,56 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative md:h-[100svh] md:min-h-[720px] md:max-h-[1100px]"
+      className="frame relative flex flex-col gap-10 pb-16 md:grid md:h-[100svh] md:min-h-[720px] md:max-h-[1100px] md:grid-cols-[1fr_minmax(300px,360px)] md:grid-rows-[auto_minmax(0,1fr)_auto] md:gap-x-16 md:gap-y-0 md:pb-10 md:pt-24"
     >
-      <div className="relative h-[42svh] min-h-[300px] md:absolute md:inset-0 md:h-auto md:min-h-0">
+      {/* The screens get their own band between the top line and the headline, so nothing ever sits on them. */}
+      <div className="fade-bottom relative -mx-[var(--margin)] h-[42svh] min-h-[300px] md:col-span-2 md:row-start-2 md:my-2 md:h-auto md:min-h-0">
         <ScreensCanvas screens={screens} onSelect={select} />
       </div>
 
-      <div className="frame relative grid gap-10 pb-16 md:pointer-events-none md:absolute md:inset-0 md:grid-cols-[1fr_minmax(300px,360px)] md:grid-rows-[auto_1fr_auto] md:gap-x-16 md:gap-y-0 md:pb-10 md:pt-28">
-        <ul
-          className="order-3 space-y-1.5 text-[15px] text-ink-soft md:order-none md:col-start-1 md:row-start-1"
-          data-rise
-          style={{ ["--rise-i" as string]: 3 }}
-        >
-          {FACTS.map((f) => (
-            <li key={f} className="flex items-baseline gap-3">
-              <span aria-hidden className="inline-block h-[2px] w-4 translate-y-[-4px] bg-copper" />
-              {f}
-            </li>
-          ))}
-        </ul>
+      <ul
+        className="order-3 space-y-1.5 text-[15px] text-ink-soft md:order-none md:col-start-1 md:row-start-1"
+        data-rise
+        style={{ ["--rise-i" as string]: 3 }}
+      >
+        {FACTS.map((f) => (
+          <li key={f} className="flex items-baseline gap-3">
+            <span aria-hidden className="inline-block h-[2px] w-4 translate-y-[-4px] bg-copper" />
+            {f}
+          </li>
+        ))}
+      </ul>
 
+      <p
+        className="order-4 max-w-[22rem] text-[19px] leading-[1.45] text-ink md:order-none md:col-start-2 md:row-start-1 md:justify-self-end"
+        data-rise
+        style={{ ["--rise-i" as string]: 4 }}
+      >
+        I like the parts nobody sees: the queue between counter and kitchen, the approval between a draft and a
+        sent proposal.
+      </p>
+
+      <div className="order-1 md:order-none md:col-start-1 md:row-start-3 md:self-end">
+        <h1
+          id="hero-title"
+          className="display max-w-[15ch] text-[clamp(46px,12.4vw,64px)] text-ink md:text-[clamp(56px,min(6.6vw,11.5svh),116px)]"
+          data-rise
+        >
+          Software that runs real businesses.
+        </h1>
         <p
-          className="order-4 max-w-[22rem] text-[19px] leading-[1.45] text-ink md:order-none md:col-start-2 md:row-start-1 md:justify-self-end"
+          className="mt-6 max-w-[34rem] text-[18px] leading-[1.5] text-ink md:mt-6 md:text-[20px]"
           data-rise
-          style={{ ["--rise-i" as string]: 4 }}
+          style={{ ["--rise-i" as string]: 1 }}
         >
-          I like the parts nobody sees: the queue between counter and kitchen, the approval between a draft and a
-          sent proposal.
+          Rein Gavino builds full-stack web apps: point-of-sale, ordering and workflow systems for real
+          businesses. Pick a screen to look closer.
         </p>
-
-        <div className="order-1 md:order-none md:col-start-1 md:row-start-3 md:self-end">
-          <h1
-            id="hero-title"
-            className="display max-w-[15ch] text-[clamp(46px,12.4vw,64px)] text-ink md:text-[clamp(64px,7.6vw,132px)]"
-            data-rise
-          >
-            Software businesses run on.
-          </h1>
-          <p
-            className="mt-6 max-w-[34rem] text-[18px] leading-[1.5] text-ink md:mt-8 md:text-[20px]"
-            data-rise
-            style={{ ["--rise-i" as string]: 1 }}
-          >
-            Rein Gavino builds full-stack web apps: point-of-sale, ordering and workflow systems for real
-            businesses. Pick a screen to look closer.
-          </p>
-        </div>
+      </div>
 
         <aside
           aria-label="Availability"
-          className="order-2 rounded-[20px] bg-ground-raised p-5 md:pointer-events-auto md:order-none md:col-start-2 md:row-start-3 md:self-end"
+          className="order-2 rounded-[20px] bg-ground-raised p-5 md:order-none md:col-start-2 md:row-start-3 md:self-end"
           data-rise
           style={{ ["--rise-i" as string]: 2 }}
         >
@@ -101,7 +101,6 @@ export default function Hero() {
             <CopyEmail className="text-ink-soft hover:text-ink" />
           </div>
         </aside>
-      </div>
     </section>
   );
 }

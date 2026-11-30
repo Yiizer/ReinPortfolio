@@ -349,10 +349,14 @@ export async function createScreensScene(canvas: HTMLCanvasElement, opts: Screen
     const span = portrait
       ? W * 0.27 * (panels.length - 1) + W * 1.25
       : 2 * 7.5 * Math.sin(0.335 * ((panels.length - 1) / 2)) + W * 1.1;
-    const share = portrait ? 0.92 : aspect < 1.35 ? 0.92 : 0.9;
-    const dist = THREE.MathUtils.clamp(span / 2 / (Math.tan(hfov / 2) * share), 5, 30);
-    // keep the screens in the upper-middle of the hero; the headline owns the bottom
-    target.set(0, portrait ? 1.0 : 0.72, portrait ? -0.1 : -0.4);
+    const share = portrait ? 0.92 : aspect < 1.35 ? 0.92 : 0.86;
+    const byWidth = span / 2 / (Math.tan(hfov / 2) * share);
+    // the band also has to hold the screens' height plus room for the labels under them
+    const tallest = Math.max(...panels.map((p) => p.h)) * 1.08;
+    const byHeight = tallest / 2 / (Math.tan(vfov / 2) * (portrait ? 0.62 : 0.56));
+    const dist = THREE.MathUtils.clamp(Math.max(byWidth, byHeight), 5, 30);
+    // aim a little below the screens so they sit high in the band and the labels fit underneath
+    target.set(0, portrait ? 1.0 : 0.92, portrait ? -0.1 : -0.4);
     baseCam.copy(camDir).multiplyScalar(dist).add(target);
     camera.updateProjectionMatrix();
   }

@@ -217,7 +217,7 @@ export default function ScreensCanvas({ screens, onSelect }: Props) {
     <div ref={wrapRef} className="absolute inset-0 touch-pan-y select-none">
       {/* Flat fan of the same screens: shown while the scene loads and when WebGL is unavailable. */}
       <div
-        className={`absolute inset-x-0 top-[14%] flex justify-center transition-opacity duration-700 [perspective:1600px] md:top-[22%] ${
+        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 [perspective:1600px] ${
           status === "live" ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
         aria-hidden={status === "live"}
