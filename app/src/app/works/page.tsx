@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import WorkList from "@/components/WorkList";
+import WorksIndex from "@/components/works/WorksIndex";
+import ContactBand from "@/components/home/ContactBand";
 import Footer from "@/components/Footer";
 import { ALL_PROJECTS } from "@/data/projects";
-import ScrambleText from "@/components/ScrambleText";
 
 export const metadata: Metadata = {
   title: "Works",
@@ -12,31 +12,25 @@ export const metadata: Metadata = {
 
 export default function WorksPage() {
   return (
-    <div className="relative min-h-screen pt-24 sm:pt-28 pb-16">
-      <main className="max-w-5xl mx-auto px-6 sm:px-8 space-y-16">
-        {/* Page Header */}
-        <header className="space-y-4 max-w-2xl border-b border-border pb-10">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent font-semibold">
-              <ScrambleText text="SELECTED WORK // 2026" />
-            </span>
-          </div>
-          <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl text-text-main font-normal tracking-tight">
-            Projects &amp; Systems
+    <>
+      <main id="main" className="pt-32 md:pt-44">
+        <header className="frame grid gap-6 md:grid-cols-[1fr_minmax(300px,420px)] md:items-end md:gap-16">
+          <h1 className="display text-[clamp(64px,11vw,184px)] text-ink" data-rise>
+            Work
           </h1>
-          <p className="text-text-muted text-base sm:text-lg leading-relaxed">
-            A catalog of internal enterprise tools, restaurant ordering platforms, engineering thesis prototypes, and production applications.
+          <p className="max-w-[28rem] text-[18px] leading-[1.55] text-ink md:pb-4" data-rise style={{ ["--rise-i" as string]: 1 }}>
+            Seven projects, led by a POS in daily use at a coffee shop and a franchising workflow for RMC2. Open one
+            to read what it does and see its screens.
           </p>
         </header>
 
-        {/* Project Grid */}
-        <WorkList projects={ALL_PROJECTS} />
-      </main>
+        <div className="frame mt-14 md:mt-20">
+          <WorksIndex projects={ALL_PROJECTS} />
+        </div>
 
-      <div className="mt-24">
-        <Footer />
-      </div>
-    </div>
+        <ContactBand />
+      </main>
+      <Footer />
+    </>
   );
 }

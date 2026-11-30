@@ -1,43 +1,103 @@
 @import "tailwindcss";
 
+/*
+  Graphite and copper. One ground, one ink, one accent (copper).
+  Amber is reserved for small "live" status lights.
+  The legacy names (--bg-primary, --accent, ...) are kept so the pages
+  that have not been redesigned yet still pick up the new values.
+*/
 :root {
-  /* Dark Mode Tokens (Default) */
-  --bg-primary: #0a0a0a;
-  --bg-surface: #141414;
-  --bg-surface-elevated: #1a1a1a;
-  --border-color: #262626;
-  --text-primary: #fafafa;
-  --text-secondary: #a3a3a3;
-  --text-tertiary: #737373;
-  --accent: #e63946; /* Signal Red */
-  --accent-hover: #ff4d5a;
-  --accent-subtle: rgba(230, 57, 70, 0.12);
-  --accent-border: rgba(230, 57, 70, 0.35);
+  --ground: #111214;
+  --ground-raised: #17191c;
+  --ground-high: #1f2226;
+  --line: #2a2e33;
+  --ink: #ece6dc;
+  --ink-soft: #b4ada3;
+  --ink-faint: #7d776f;
+  --copper: #c98a5b;
+  --copper-hi: #e3a676;
+  --copper-deep: #8a5532;
+  --led: #f2b84b;
+
+  --bg-primary: var(--ground);
+  --bg-surface: var(--ground-raised);
+  --bg-surface-elevated: var(--ground-high);
+  --border-color: var(--line);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-soft);
+  --text-tertiary: var(--ink-faint);
+  --accent: var(--copper);
+  --accent-hover: var(--copper-hi);
+  --accent-subtle: rgba(201, 138, 91, 0.12);
+  --accent-border: rgba(201, 138, 91, 0.4);
+
+  --grid: rgba(236, 230, 220, 0.045);
+  /* The contact band keeps its copper field in both themes. */
+  --band: #c98a5b;
+  --band-ink: #111214;
+  --band-raised: #d69c70;
+
+  --margin: clamp(20px, 3vw, 40px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: dark;
 }
 
+/*
+  Light: a cool stone ground (not cream), graphite ink, and a deeper copper
+  so accents keep their contrast on the pale ground. "-hi" means more
+  emphasis, so in light it is darker, not brighter.
+*/
 html.light {
-  /* Warm Neutral Light Mode */
-  --bg-primary: #faf8f5;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #f5f0eb;
-  --border-color: #e5e0da;
-  --text-primary: #1a1a1a;
-  --text-secondary: #6b6b6b;
-  --text-tertiary: #999999;
-  --accent: #b45309; /* Warm Amber */
-  --accent-hover: #d97706;
-  --accent-subtle: rgba(180, 83, 9, 0.1);
-  --accent-border: rgba(180, 83, 9, 0.35);
+  --ground: #e9e8e5;
+  --ground-raised: #f4f3f1;
+  --ground-high: #dcdad5;
+  --line: #cbc8c1;
+  --ink: #141518;
+  --ink-soft: #4a4946;
+  --ink-faint: #77756f;
+  --copper: #9a5a2e;
+  --copper-hi: #7d4520;
+  --copper-deep: #c98a5b;
+  --led: #c27f12;
+  --grid: rgba(20, 21, 24, 0.06);
+  --accent-subtle: rgba(154, 90, 46, 0.1);
+  --accent-border: rgba(154, 90, 46, 0.35);
 
   color-scheme: light;
 }
 
+/* Theme switch: the new theme opens as a circle from the toggle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
 @theme inline {
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-archivo), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-archivo), -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Old pages still ask for font-serif; it now resolves to the display face. */
+  --font-serif: var(--font-archivo), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace; /* taste-skill-ignore: approved spec-text face */
+
+  --color-ground: var(--ground);
+  --color-ground-raised: var(--ground-raised);
+  --color-ground-high: var(--ground-high);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-copper: var(--copper);
+  --color-copper-hi: var(--copper-hi);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-band-raised: var(--band-raised);
+  --color-led: var(--led);
 
   --color-primary: var(--bg-primary);
   --color-surface: var(--bg-surface);
@@ -57,64 +117,171 @@ html.light {
 }
 
 html {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-geist-sans), sans-serif;
-  scroll-behavior: auto; /* Lenis controls smooth scroll */
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-archivo), sans-serif;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  min-height: 100vh;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  min-height: 100svh;
+  background-color: var(--ground);
+  color: var(--ink);
   overflow-x: hidden;
+  font-size: 17px;
+  line-height: 1.55;
 }
 
 ::selection {
-  background-color: var(--accent);
-  color: #ffffff;
+  background-color: var(--copper);
+  color: var(--ground);
 }
 
-/* Custom Minimal Scrollbar */
+:focus-visible {
+  outline: 2px solid var(--copper-hi);
+  outline-offset: 3px;
+}
+
+/* Condensed display cut of Archivo for headlines. */
+.display {
+  font-family: var(--font-display);
+  font-stretch: 72%;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+}
+
+.frame {
+  padding-left: var(--margin);
+  padding-right: var(--margin);
+}
+
+/* Entrance: content is only hidden once JS has marked the page as ready to animate. */
+html.can-animate [data-rise] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+html.can-animate [data-rise][data-in] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.8s var(--ease-out);
+  transition-delay: calc(var(--rise-i, 0) * 80ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html.can-animate [data-rise] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: var(--ground);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 9999px;
+  background: var(--ground-high);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-tertiary);
+  background: var(--ink-faint);
 }
 
-/* Circular Wave View Transition for Theme Switch */
-::view-transition-group(root) {
-  animation-duration: 0.55s;
+/* The amber "live" light: a slow, uneven blink. */
+@keyframes led-blink {
+  0%, 62%, 100% { opacity: 1; }
+  70%, 92% { opacity: 0.35; }
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none !important;
-  mix-blend-mode: normal !important;
+.led {
+  animation: led-blink 3.2s steps(1, end) infinite;
 }
 
-::view-transition-old(root) {
-  z-index: 1;
+@media (prefers-reduced-motion: reduce) {
+  .led { animation: none; }
 }
 
-::view-transition-new(root) {
-  z-index: 9999;
+/* Projects stage: a studio floor with a faint drafting grid, as on a bench. */
+.stage {
+  background-color: var(--ground-raised);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), /* taste-skill-ignore */
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px); /* taste-skill-ignore */
+  background-size: 56px 56px;
+  background-position: center center;
 }
 
-/* Smooth color fade fallback for browsers without View Transition API */
-html.theme-fade-fallback,
-html.theme-fade-fallback body {
-  transition: background-color 0.35s ease, color 0.35s ease !important;
+/* Autoplay progress on the active tick. */
+@keyframes tick-run {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.tick-run {
+  animation: tick-run var(--tick-ms, 8000ms) linear forwards;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.panel-in {
+  animation: panel-in 0.6s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-in { animation: none; }
+}
+
+/* Screenshot viewer */
+.lightbox {
+  background: color-mix(in srgb, var(--ground) 98.5%, transparent);
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox[open] {
+  animation: lightbox-in 0.35s var(--ease-out);
+}
+
+.lightbox-img {
+  animation: lightbox-img-in 0.45s var(--ease-out);
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lightbox-img-in {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open], .lightbox-img { animation: none; }
+}
+
+/* About: the journey's year and story come in when a year is picked. */
+.journey-in {
+  animation: panel-in 0.6s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-in { animation: none; }
 }
