@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Rein Gavino",
   },
   description:
-    "Fullstack developer and Computer Engineering student based in the Philippines. Building resilient web apps, transactional POS workflows, and interactive simulations.",
+    "Full-stack developer and Computer Engineering student in the Philippines, building point-of-sale, ordering and business workflow systems for real businesses.",
   keywords: [
     "Rein Gavino",
     "Fullstack Developer",
@@ -37,7 +37,6 @@ export const metadata: Metadata = {
     "React",
     "TypeScript",
     "PostgreSQL",
-    "Unity 3D",
     "Portfolio",
   ],
   authors: [{ name: "Rein Gavino", url: "https://reingavino.com" }],
@@ -52,7 +51,7 @@ export const metadata: Metadata = {
     url: "https://reingavino.com",
     title: "Rein Gavino — Developer & Computer Engineer",
     description:
-      "Fullstack developer based in the Philippines building systems, interfaces, and web applications across web, mobile, and hardware.",
+      "Full-stack developer in the Philippines building point-of-sale, ordering and business workflow systems.",
     siteName: "Rein Gavino Portfolio",
   },
   twitter: {

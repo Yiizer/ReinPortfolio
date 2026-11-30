@@ -2,19 +2,19 @@ import ArrowButton from "@/components/ui/ArrowButton";
 
 const ROWS = [
   {
-    discipline: "Web development",
-    work: "Full-stack web apps with typed APIs and relational data, built to stay correct when two people press the same button.",
-    tools: "Next.js · TypeScript · PostgreSQL · Prisma · Tailwind",
+    discipline: "Web applications",
+    work: "Full-stack apps with typed APIs and relational data, built to stay correct when two people press the same button.",
+    tools: "Next.js · React · TypeScript · PostgreSQL · SQLite · Prisma · Tailwind",
   },
   {
-    discipline: "Operations & POS",
-    work: "Ordering systems that keep tables, kitchen tickets and payments in sync across the counter, the floor and the admin desk.",
-    tools: "Live queues · Firebase Realtime DB · role-gated access",
+    discipline: "Point of sale & operations",
+    work: "Ordering, payment and inventory flows that keep the counter, the kitchen and the admin desk in step. One runs a coffee shop every day.",
+    tools: "Live queues · Inventory · Firebase Realtime DB · Role-based access",
   },
   {
-    discipline: "Hardware & 3D",
-    work: "Unity simulations and Android AR for teaching circuits, from breadboard LEDs to an L298N-driven RC car.",
-    tools: "Unity 6 · C# · AR Foundation · Vuforia · ATmega328P",
+    discipline: "Business workflows",
+    work: "Inquiry-to-proposal systems: staff roles and permissions, Excel intake, Word and PDF generation, supervisor review, email and an audit trail.",
+    tools: "pdf-lib · ExcelJS · Nodemailer / IMAP · Zod · React Hook Form · Playwright",
   },
 ];
 
@@ -27,8 +27,8 @@ export default function SpecSheet() {
             What I work on
           </h2>
           <p className="mt-6 max-w-[26rem] text-[18px] leading-[1.55] text-ink" data-rise style={{ ["--rise-i" as string]: 1 }}>
-            I&apos;m a fourth-year Computer Engineering student in the Philippines. I work across the stack because
-            the problems I like cross it.
+            I&apos;m a fourth-year Computer Engineering student in the Philippines, building software that real
+            businesses use: a coffee shop&apos;s POS today, a franchising workflow next.
           </p>
           <div className="mt-8" data-rise style={{ ["--rise-i" as string]: 2 }}>
             <ArrowButton href="/about" tone="soft">

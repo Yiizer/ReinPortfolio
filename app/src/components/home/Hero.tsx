@@ -7,7 +7,7 @@ import ArrowButton from "@/components/ui/ArrowButton";
 import { STAGE, STAGE_SELECT_EVENT } from "@/data/stage";
 import { CONTACT_EMAIL } from "@/data/site";
 
-const FACTS = ["6 projects built", "Ordering systems for a café and a restaurant", "AR + Arduino thesis"];
+const FACTS = ["7 projects built", "A POS in daily use at a coffee shop", "Building a franchising system for RMC2"];
 
 export default function Hero() {
   const screens = STAGE.map((s) => ({
@@ -53,8 +53,8 @@ export default function Hero() {
           data-rise
           style={{ ["--rise-i" as string]: 4 }}
         >
-          I like the parts nobody sees: the queue between counter and kitchen, the wire between the board and
-          the motor.
+          I like the parts nobody sees: the queue between counter and kitchen, the approval between a draft and a
+          sent proposal.
         </p>
 
         <div className="order-1 md:order-none md:col-start-1 md:row-start-3 md:self-end">
@@ -63,15 +63,15 @@ export default function Hero() {
             className="display max-w-[15ch] text-[clamp(46px,12.4vw,64px)] text-ink md:text-[clamp(64px,7.6vw,132px)]"
             data-rise
           >
-            Full-stack, web to hardware.
+            Software businesses run on.
           </h1>
           <p
             className="mt-6 max-w-[34rem] text-[18px] leading-[1.5] text-ink md:mt-8 md:text-[20px]"
             data-rise
             style={{ ["--rise-i" as string]: 1 }}
           >
-            Rein Gavino builds web apps, point-of-sale systems and AR hardware simulations. Pick a screen to look
-            closer.
+            Rein Gavino builds full-stack web apps: point-of-sale, ordering and workflow systems for real
+            businesses. Pick a screen to look closer.
           </p>
         </div>
 

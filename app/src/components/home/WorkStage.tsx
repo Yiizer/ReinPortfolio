@@ -99,17 +99,21 @@ export default function WorkStage() {
     rail.scrollTo({ left: item.offsetLeft - (rail.clientWidth - item.clientWidth) / 2, behavior: reduced ? "auto" : "smooth" });
   }, [active, reduced]);
 
+  // on phones the panel sits below the stage: bring the stage into view so the change is seen.
+  // On desktop the stage column is sticky, so it is already on screen.
+  const revealStage = () => {
+    const el = stageRef.current;
+    if (!el || window.innerWidth >= 1024) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 64 || r.bottom > window.innerHeight) {
+      window.scrollTo({ top: window.scrollY + r.top - 80, behavior: reduced ? "auto" : "smooth" });
+    }
+  };
+
   const showFeature = (i: number) => {
     setScreen(null);
     setFocus(i);
-    // on phones the list sits below the stage: bring the stage into view to see the move
-    const el = stageRef.current;
-    if (el && window.innerWidth < 1024) {
-      const r = el.getBoundingClientRect();
-      if (r.top < 64 || r.bottom > window.innerHeight) {
-        window.scrollTo({ top: window.scrollY + r.top - 80, behavior: reduced ? "auto" : "smooth" });
-      }
-    }
+    revealStage();
   };
 
   /* camera: bring the feature's point to the middle of the stage, keeping the shot over the frame */
@@ -149,10 +153,10 @@ export default function WorkStage() {
     <section ref={sectionRef} id="work" aria-labelledby="work-title" className="frame scroll-mt-16 pt-32 md:pt-48">
       <div className="grid gap-6 md:grid-cols-[1fr_minmax(320px,400px)] md:items-end md:gap-16">
         <h2 id="work-title" className="display text-[clamp(44px,6.4vw,104px)] text-ink" data-rise>
-          Four builds, up close.
+          Three builds, up close.
         </h2>
         <p className="max-w-[26rem] text-[18px] leading-[1.5] text-ink" data-rise style={{ ["--rise-i" as string]: 1 }}>
-          Real screens from four projects. Pick a feature beside the screen and the camera moves in on it.
+          Real screens from three projects. Pick a feature or a screen beside it and the stage follows.
         </p>
       </div>
 
@@ -163,11 +167,11 @@ export default function WorkStage() {
         onFocus={() => setHeld(true)}
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setHeld(false)}
       >
-        <div className="min-w-0" data-rise style={{ ["--rise-i" as string]: 2 }}>
+        <div className="min-w-0 lg:sticky lg:top-20 lg:self-start" data-rise style={{ ["--rise-i" as string]: 2 }}>
           {/* the stage: nothing is drawn on top of the screenshots */}
           <div
             ref={stageRef}
-            className="stage relative aspect-[4/3] w-full touch-pan-y overflow-clip rounded-[20px] sm:aspect-[16/10]"
+            className="stage relative aspect-[4/3] w-full touch-pan-y overflow-clip rounded-[20px] sm:aspect-[16/10] lg:max-h-[calc(100svh-390px)] lg:min-h-[360px]"
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             aria-roledescription="carousel"
@@ -266,8 +270,9 @@ export default function WorkStage() {
           <div className="mt-3 flex items-stretch gap-3">
             <ul
               ref={railRef}
-              className="-mx-[var(--margin)] flex flex-1 snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--margin)] pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+              className="-mx-[var(--margin)] flex flex-1 snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--margin)] pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-[repeat(var(--n),minmax(0,1fr))] sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
               aria-label="Choose a project"
+              style={{ ["--n" as string]: N }}
             >
               {STAGE.map((p, i) => {
                 const on = i === active;
@@ -342,6 +347,7 @@ export default function WorkStage() {
           onScreen={(src) => {
             setFocus(null);
             setScreen(src === current.shot ? null : src);
+            revealStage();
           }}
         />
       </div>
@@ -421,6 +427,35 @@ function ProjectPanel({
       <h3 className="display mt-2 text-[clamp(36px,3.4vw,52px)] text-ink">{p.name}</h3>
       <p className="mt-3 text-[17px] leading-[1.5] text-ink">{p.subtitle}.</p>
 
+      {shots.length > 1 && (
+        <>
+          <h4 className="mt-8 text-[15px] font-semibold text-ink">
+            Screens <span className="font-normal text-ink-soft">({shots.length})</span>
+          </h4>
+          <ul className="mt-3 grid grid-cols-3 gap-2">
+            {shots.map((s) => {
+              const on = (screen ?? item.shot) === s.src;
+              return (
+                <li key={s.src}>
+                  <button
+                    type="button"
+                    onClick={() => onScreen(s.src)}
+                    aria-pressed={on}
+                    aria-label={s.title}
+                    title={s.title}
+                    className={`relative block aspect-[16/10] w-full overflow-hidden rounded-[10px] transition-opacity ${
+                      on ? "opacity-100 outline outline-2 outline-offset-2 outline-copper" : "opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    <Image src={s.src} alt="" fill sizes="120px" className="object-cover object-left-top" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+
       <h4 className="mt-8 text-[15px] font-semibold text-ink">In this build</h4>
       <ul className="mt-3 space-y-1.5">
         {item.pins.map((pt, k) => {
@@ -470,33 +505,6 @@ function ProjectPanel({
 
       <h4 className="mt-8 text-[15px] font-semibold text-ink">Built with</h4>
       <p className="mt-2 text-[15px] leading-[1.55] text-ink-soft">{p.stack.join(", ")}</p>
-
-      {shots.length > 1 && (
-        <>
-          <h4 className="mt-8 text-[15px] font-semibold text-ink">More screens</h4>
-          <ul className="mt-3 grid grid-cols-3 gap-2">
-            {shots.map((s) => {
-              const on = (screen ?? item.shot) === s.src;
-              return (
-                <li key={s.src}>
-                  <button
-                    type="button"
-                    onClick={() => onScreen(s.src)}
-                    aria-pressed={on}
-                    aria-label={s.title}
-                    title={s.title}
-                    className={`relative block aspect-[16/10] w-full overflow-hidden rounded-[10px] transition-opacity ${
-                      on ? "opacity-100 outline outline-2 outline-offset-2 outline-copper" : "opacity-60 hover:opacity-100"
-                    }`}
-                  >
-                    <Image src={s.src} alt="" fill sizes="120px" className="object-cover object-left-top" />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
 
       <div className="mt-8">
         {p.external ? (

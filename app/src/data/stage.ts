@@ -98,40 +98,6 @@ export const STAGE: StageProject[] = [
     ],
   },
   {
-    project: find("ar-arduino-thesis"),
-    chip: "AR·UNO",
-    shot: "/projects/arduino/rc-car-wiring-builder.jpg",
-    shotAlt: "AR simulation: a 3D RC car with an Arduino UNO and L298N driver, next to a wiring checklist",
-    width: 2400,
-    height: 1080,
-    pins: [
-      {
-        x: 10.5,
-        y: 46,
-        title: "Step-by-step wiring",
-        text: "A checklist walks students through all nine connections and ticks each one off.",
-      },
-      {
-        x: 44,
-        y: 35,
-        title: "Arduino UNO",
-        text: "A 3D Arduino UNO the student wires up pin by pin.",
-      },
-      {
-        x: 54,
-        y: 41,
-        title: "L298N motor driver",
-        text: "The driver board between the Arduino and the motors, heatsink and terminals included.",
-      },
-      {
-        x: 50,
-        y: 10.5,
-        title: "Instant check",
-        text: "Each correct connection is confirmed on screen as soon as it is made.",
-      },
-    ],
-  },
-  {
     project: find("grindon"),
     chip: "GRIND",
     shot: "/projects/grindon/admin-orders.png",

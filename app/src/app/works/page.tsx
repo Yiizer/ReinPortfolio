@@ -19,8 +19,8 @@ export default function WorksPage() {
             Work
           </h1>
           <p className="max-w-[28rem] text-[18px] leading-[1.55] text-ink md:pb-4" data-rise style={{ ["--rise-i" as string]: 1 }}>
-            Six projects: ordering systems for a café and a restaurant, an AR thesis, an e-commerce build and two web
-            platforms. Open one to read what it does and see every screen.
+            Seven projects, led by a POS in daily use at a coffee shop and a franchising workflow for RMC2. Open one
+            to read what it does and see its screens.
           </p>
         </header>
 

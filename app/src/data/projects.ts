@@ -22,17 +22,18 @@ export interface Project {
 export const ALL_PROJECTS: Project[] = [
   {
     slug: "artisan-pos",
-    name: "Coffee Shop POS",
-    subtitle: "Internal ordering & point-of-sale system",
+    name: "Artisan Coffee POS",
+    subtitle: "Point of sale and inventory for a coffee shop",
     blurb:
-      "An internal, staff-only ordering tool engineered for a specialized coffee bar. Handles the full order lifecycle from a live kitchen queue (Received → Preparing → Ready → Completed) through to end-of-day sales auditing, with role-gated access for admin and order-taking baristas.",
-    status: "Production Ready",
+      "A staff-only point-of-sale and inventory system in daily use at Artisan Coffee + Desserts. Baristas take orders and payments at the counter, the kitchen works a live queue (Received → Preparing → Ready → Completed), stock is managed in the same system, and the day closes with a sales audit. Admin and order-taking roles are kept apart.",
+    role: "Designed and built it end to end: the order flow, database, inventory and the admin side.",
+    status: "In daily use",
     featured: true,
     thumbnail: "/projects/artisan/order-taking.png",
     stack: ["Next.js (App Router)", "TypeScript", "PostgreSQL", "Prisma ORM", "Tailwind CSS"],
     href: "#",
     external: false,
-    type: "Web Application",
+    type: "Point of Sale",
     screenshots: [
       {
         title: "Counter POS — Live Order Taking & Payment Flow",
@@ -47,7 +48,7 @@ export const ALL_PROJECTS: Project[] = [
         src: "/projects/artisan/pin-login.png",
       },
       {
-        title: "Menu & Inventory Management (Stock Toggles & Add-ons)",
+        title: "Menu & Stock Management (In-Stock Toggles for Items & Add-ons)",
         src: "/projects/artisan/menu-management.png",
       },
       {
@@ -55,6 +56,30 @@ export const ALL_PROJECTS: Project[] = [
         src: "/projects/artisan/order-history.png",
       },
     ],
+  },
+  {
+    slug: "rmc2-franchising",
+    name: "RMC2 Franchising System",
+    subtitle: "Inquiry-to-proposal workflow for a franchising company",
+    blurb:
+      "An internal system that takes a franchise inquiry from intake to a sent proposal. Staff pick up shared inquiries, autofill forms from Excel intake, generate Word and PDF proposals from approved templates and send them for supervisor review. Approved versions are frozen, emailed to the agent and kept in an audit history, with duplicate-client checks and notifications along the way.",
+    role: "Building the full stack: data model, staff roles and permissions, document generation, the review flow and email.",
+    status: "Client project, in progress",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "SQLite / PostgreSQL",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "React Hook Form + Zod",
+      "pdf-lib",
+      "ExcelJS",
+      "Nodemailer / IMAP",
+      "Playwright",
+    ],
+    href: "#",
+    external: false,
+    type: "Workflow System",
   },
   {
     slug: "salo-sa-antipolo",
@@ -92,73 +117,6 @@ export const ALL_PROJECTS: Project[] = [
         src: "/projects/salo/admin-billing.png",
       },
     ],
-  },
-  {
-    slug: "clover-industrial",
-    name: "Clover Industrial",
-    subtitle: "Business website & equipment catalog",
-    blurb:
-      "A digital marketing and technical equipment catalog engineered for Clover Industrial Fan and Blower, Inc. Features complete product specifications, centrifugal blower performance charts, and direct quotation pipelines tailored to their industrial brand.",
-    status: "Client Project",
-    featured: false,
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    href: "#",
-    external: false,
-    type: "Marketing & Catalog",
-  },
-  {
-    slug: "ar-arduino-thesis",
-    name: "AR + Arduino Simulation",
-    subtitle: "Augmented reality hardware circuit simulator",
-    blurb:
-      "An interactive Android AR simulation system designed for engineering education. Covers 3D circuit breadboard simulations (LED blinking, potentiometer circuit regulation, RC car wiring assembly) using target marker detection and real-time electrical telemetry.",
-    role: "Architected component logic, pin interactions, and engineered two full hardware simulation modules in Unity.",
-    status: "Academic Thesis",
-    featured: false,
-    thumbnail: "/projects/arduino/ar-rc-car-camera.jpg",
-    stack: ["Unity 6", "C#", "AR Foundation", "Vuforia Engine", "Android SDK"],
-    href: "#",
-    external: false,
-    type: "Mobile AR Application",
-    screenshots: [
-      {
-        title: "Real-World AR Projection — Arduino RC Car on Physical Desk",
-        src: "/projects/arduino/ar-rc-car-camera.jpg",
-      },
-      {
-        title: "Educational Simulation Dashboard — Project & Module Selector",
-        src: "/projects/arduino/project-selector.jpg",
-      },
-      {
-        title: "Target Marker Recognition & Microcontroller Telemetry (ATmega328P)",
-        src: "/projects/arduino/marker-tracking-uno.jpg",
-      },
-      {
-        title: "3D RC Car Wiring Builder — L298N Motor Driver Assembly",
-        src: "/projects/arduino/rc-car-wiring-builder.jpg",
-      },
-      {
-        title: "3D Breadboard Circuit Assembly — Component Tray & IDE Integration",
-        src: "/projects/arduino/breadboard-assembly.jpg",
-      },
-      {
-        title: "AR Component Library Hub & Device Pairing Portal",
-        src: "/projects/arduino/qr-component-library.jpg",
-      },
-    ],
-  },
-  {
-    slug: "walldr",
-    name: "Walldr",
-    subtitle: "Personal wall & digital gifting application",
-    blurb:
-      "A social web application for creating personalized community walls. Features four unique wall configurations (Personal, Memory, Shared, Gift Wall) with digital gifting credits, custom stickers, and interactive micro-transactions.",
-    status: "In Development",
-    featured: false,
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
-    href: "#",
-    external: false,
-    type: "Social Platform",
   },
   {
     slug: "grindon",
@@ -206,6 +164,73 @@ export const ALL_PROJECTS: Project[] = [
       {
         title: "Order Fulfillment Terminal — Real-Time Order Dispatch & Status",
         src: "/projects/grindon/admin-orders.png",
+      },
+    ],
+  },
+  {
+    slug: "clover-industrial",
+    name: "Clover Industrial",
+    subtitle: "Business website & equipment catalog",
+    blurb:
+      "A digital marketing and technical equipment catalog engineered for Clover Industrial Fan and Blower, Inc. Features complete product specifications, centrifugal blower performance charts, and direct quotation pipelines tailored to their industrial brand.",
+    status: "Client Project",
+    featured: false,
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    href: "#",
+    external: false,
+    type: "Marketing & Catalog",
+  },
+  {
+    slug: "walldr",
+    name: "Walldr",
+    subtitle: "Personal wall & digital gifting application",
+    blurb:
+      "A social web application for creating personalized community walls. Features four unique wall configurations (Personal, Memory, Shared, Gift Wall) with digital gifting credits, custom stickers, and interactive micro-transactions.",
+    status: "In Development",
+    featured: false,
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    href: "#",
+    external: false,
+    type: "Social Platform",
+  },
+  {
+    slug: "ar-arduino-thesis",
+    name: "AR + Arduino Simulation",
+    subtitle: "Augmented reality hardware circuit simulator",
+    blurb:
+      "An interactive Android AR simulation system designed for engineering education. Covers 3D circuit breadboard simulations (LED blinking, potentiometer circuit regulation, RC car wiring assembly) using target marker detection and real-time electrical telemetry.",
+    role: "Architected component logic, pin interactions, and engineered two full hardware simulation modules in Unity.",
+    status: "Academic Thesis",
+    featured: false,
+    thumbnail: "/projects/arduino/ar-rc-car-camera.jpg",
+    stack: ["Unity 6", "C#", "AR Foundation", "Vuforia Engine", "Android SDK"],
+    href: "#",
+    external: false,
+    type: "Mobile AR Application",
+    screenshots: [
+      {
+        title: "Real-World AR Projection — Arduino RC Car on Physical Desk",
+        src: "/projects/arduino/ar-rc-car-camera.jpg",
+      },
+      {
+        title: "Educational Simulation Dashboard — Project & Module Selector",
+        src: "/projects/arduino/project-selector.jpg",
+      },
+      {
+        title: "Target Marker Recognition & Microcontroller Telemetry (ATmega328P)",
+        src: "/projects/arduino/marker-tracking-uno.jpg",
+      },
+      {
+        title: "3D RC Car Wiring Builder — L298N Motor Driver Assembly",
+        src: "/projects/arduino/rc-car-wiring-builder.jpg",
+      },
+      {
+        title: "3D Breadboard Circuit Assembly — Component Tray & IDE Integration",
+        src: "/projects/arduino/breadboard-assembly.jpg",
+      },
+      {
+        title: "AR Component Library Hub & Device Pairing Portal",
+        src: "/projects/arduino/qr-component-library.jpg",
       },
     ],
   },

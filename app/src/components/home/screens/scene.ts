@@ -346,7 +346,9 @@ export async function createScreensScene(canvas: HTMLCanvasElement, opts: Screen
     camera.fov = portrait ? 34 : 28;
     const vfov = THREE.MathUtils.degToRad(camera.fov);
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
-    const span = portrait ? W * 0.27 * (panels.length - 1) + W * 1.25 : 2 * 7.5 * Math.sin(0.335 * 1.5) + W * 1.1;
+    const span = portrait
+      ? W * 0.27 * (panels.length - 1) + W * 1.25
+      : 2 * 7.5 * Math.sin(0.335 * ((panels.length - 1) / 2)) + W * 1.1;
     const share = portrait ? 0.92 : aspect < 1.35 ? 0.92 : 0.9;
     const dist = THREE.MathUtils.clamp(span / 2 / (Math.tan(hfov / 2) * share), 5, 30);
     // keep the screens in the upper-middle of the hero; the headline owns the bottom

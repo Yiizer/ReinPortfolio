@@ -7,12 +7,13 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Rein Gavino, a 4th-year Computer Engineering student in the Philippines building full-stack web apps, POS systems and AR hardware simulations.",
+    "Rein Gavino, a 4th-year Computer Engineering student in the Philippines building full-stack web apps: point-of-sale, ordering and business workflow systems.",
 };
 
 const FACTS = [
   { label: "Studying", value: "BS Computer Engineering, 4th year" },
-  { label: "Based in", value: "Philippines" },
+  { label: "In daily use", value: "Artisan Coffee's POS and inventory" },
+  { label: "Building now", value: "RMC2's franchising system" },
   { label: "Looking for", value: "Junior software roles and contract work" },
 ];
 
@@ -33,9 +34,9 @@ const MILESTONES: Milestone[] = [
     stage: "The discipline",
     title: "Computer Engineering",
     narrative:
-      "University turned curiosity into fundamentals. Game scripts became object-oriented design, algorithms, discrete mathematics and digital logic, and I started working with microcontrollers.",
-    tools: ["OOP", "Data structures", "Digital logic", "Microcontrollers", "C++"],
-    highlight: "Software architecture and hardware, learned side by side.",
+      "University turned curiosity into fundamentals. Game scripts became object-oriented design, data structures, algorithms and databases, and I started building for the web.",
+    tools: ["OOP", "Data structures", "Algorithms", "SQL", "JavaScript"],
+    highlight: "From making things move to making them correct.",
   },
   {
     year: "2024",
@@ -43,7 +44,7 @@ const MILESTONES: Milestone[] = [
     stage: "The execution",
     title: "Systems people rely on",
     narrative:
-      "Building software for real businesses: the Coffee Shop POS with its live ticket queue for the rush, and Salo sa Antipolo, keeping table states in sync between waiters and the cashier.",
+      "The first software for real businesses: a coffee shop POS with a live ticket queue for the rush, and Salo sa Antipolo, keeping table states in sync between waiters and the cashier.",
     tools: ["Next.js", "PostgreSQL", "Prisma", "Firebase", "POS workflows"],
     highlight: "Reliability matters most when people are busy.",
   },
@@ -51,34 +52,34 @@ const MILESTONES: Milestone[] = [
     year: "2026",
     age: "Now",
     stage: "The present",
-    title: "Building across the stack",
+    title: "In daily use, and growing",
     narrative:
-      "TypeScript and SQL in the morning, a slow query after lunch, Unity or a circuit in the afternoon. I'm finishing my degree and looking for a team to build with.",
-    tools: ["Full-stack web", "Relational databases", "Hardware and simulation"],
-    highlight: "Always learning, always building.",
+      "Artisan Coffee runs its counter on my POS every day, now with inventory built in. Alongside it I'm building RMC2's franchising system: inquiries, proposals, supervisor approvals and documents in one workflow. I'm finishing my degree on the way.",
+    tools: ["Next.js", "TypeScript", "SQLite / PostgreSQL", "Document generation", "Email workflows"],
+    highlight: "Software that people open every morning.",
   },
 ];
 
 const TOOLKIT = [
   {
     area: "Frontend and interfaces",
-    text: "Responsive interfaces with clean component structure, built to feel quick.",
-    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "HTML and CSS"],
+    text: "Responsive interfaces with clean component structure and forms that validate as you type.",
+    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui and Radix", "React Hook Form + Zod"],
   },
   {
-    area: "Backend and systems",
-    text: "Database schemas, transactional order flows, authentication and structured APIs.",
-    tools: ["Node.js", "PostgreSQL", "Prisma", "Firebase", "REST APIs"],
+    area: "Backend and data",
+    text: "Database schemas, transactional order flows, roles and permissions, and structured APIs.",
+    tools: ["Node.js", "PostgreSQL", "SQLite", "Prisma", "Supabase", "Firebase", "REST APIs"],
   },
   {
-    area: "Hardware and 3D",
-    text: "Experiences beyond the browser, from Android AR to microcontroller circuits.",
-    tools: ["Unity 3D", "C#", "AR Foundation", "Vuforia", "Android SDK", "Arduino"],
+    area: "Documents and integrations",
+    text: "The parts businesses actually run on: generated proposals, spreadsheets in, email out, notifications.",
+    tools: ["pdf-lib and PDF.js", "Word templates", "ExcelJS", "Nodemailer and IMAP", "Web push"],
   },
   {
-    area: "Tooling",
-    text: "Version control, deployment and the everyday workflow.",
-    tools: ["Git and GitHub", "VS Code", "Vercel", "npm"],
+    area: "Testing and delivery",
+    text: "Browser checks for the flows that matter, type checks on every change, and a calm release.",
+    tools: ["Playwright", "TypeScript", "ESLint", "Git and GitHub", "Vercel"],
   },
 ];
 
@@ -102,14 +103,14 @@ export default function AboutPage() {
               About
             </h1>
             <p className="mt-8 max-w-[34rem] text-[clamp(22px,2vw,28px)] leading-[1.35] text-ink" data-rise style={{ ["--rise-i" as string]: 1 }}>
-              I&apos;m Rein, a 4th-year Computer Engineering student in the Philippines. I build full-stack web apps,
-              operational tools and interactive simulations.
+              I&apos;m Rein, a 4th-year Computer Engineering student in the Philippines. I build full-stack web apps
+              and the operational tools businesses run on.
             </p>
             <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-ink" data-rise style={{ ["--rise-i" as string]: 2 }}>
               I don&apos;t like staying in one corner of software. I enjoy connecting all the parts: clean interfaces,
-              reliable transactional backends, and the hardware and game engines underneath.
+              reliable transactional backends, and the documents, emails and approvals in between.
             </p>
-            <dl className="mt-auto grid gap-4 pt-12 sm:grid-cols-3" data-rise style={{ ["--rise-i" as string]: 3 }}>
+            <dl className="mt-auto grid gap-3 pt-12 sm:grid-cols-2" data-rise style={{ ["--rise-i" as string]: 3 }}>
               {FACTS.map((f) => (
                 <div key={f.label} className="rounded-[16px] bg-ground-raised p-4">
                   <dt className="text-[14px] text-ink-soft">{f.label}</dt>
@@ -126,7 +127,7 @@ export default function AboutPage() {
               From 13 to production
             </h2>
             <p className="max-w-[26rem] text-[18px] leading-[1.5] text-ink" data-rise style={{ ["--rise-i" as string]: 1 }}>
-              Four turning points, from a first Unity tutorial to systems a business runs on. Pick a year.
+              Four turning points, from a first Unity tutorial to software a business opens every morning. Pick a year.
             </p>
           </div>
           <div className="mt-12 md:mt-16" data-rise style={{ ["--rise-i" as string]: 2 }}>
