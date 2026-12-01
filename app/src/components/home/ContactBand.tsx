@@ -15,7 +15,7 @@ export default function ContactBand() {
             Got a system that needs building?
           </h2>
           <p className="mt-6 max-w-[30rem] text-[18px] leading-[1.5]" data-rise style={{ ["--rise-i" as string]: 1 }}>
-            I&apos;m open to junior software roles and contract work. Email is the fastest way to reach me.
+            Just getting started or improving what you have, I&apos;ll help you find, set up and build the right tools. Email is the fastest way to reach me.
           </p>
         </div>
 

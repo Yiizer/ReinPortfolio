@@ -30,8 +30,8 @@ export default function AboutHero({ facts }: { facts: Fact[] }) {
             About
           </h1>
           <p className="mt-6 max-w-[30rem] text-[18px] leading-[1.5] text-ink md:text-[20px]" data-rise style={{ ["--rise-i" as string]: 1 }}>
-            I&apos;m Rein, a 4th-year Computer Engineering student in the Philippines. I build full-stack web apps and
-            the operational tools businesses run on.
+            I&apos;m Rein, and I help businesses turn ideas into organized, functional operations. Whether you&apos;re
+            just getting started or improving the setup you have, let&apos;s build something that works for you.
           </p>
           <p className="mt-4 max-w-[30rem] text-[17px] leading-[1.55] text-ink-soft" data-rise style={{ ["--rise-i" as string]: 2 }}>
             Clean interfaces, reliable transactional backends, and the documents, emails and approvals in between: that

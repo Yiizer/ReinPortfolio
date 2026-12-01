@@ -23,11 +23,11 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://reingavino.com"),
   title: {
-    default: "Rein Gavino — Developer & Computer Engineer",
+    default: "Rein Gavino — Websites, POS and business systems",
     template: "%s | Rein Gavino",
   },
   description:
-    "Full-stack developer and Computer Engineering student in the Philippines, building point-of-sale, ordering and business workflow systems for real businesses.",
+    "Rein Gavino helps businesses find, set up and build the right tools: websites, point-of-sale, business software and operational systems.",
   keywords: [
     "Rein Gavino",
     "Fullstack Developer",
@@ -49,16 +49,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://reingavino.com",
-    title: "Rein Gavino — Developer & Computer Engineer",
+    title: "Rein Gavino — Websites, POS and business systems",
     description:
-      "Full-stack developer in the Philippines building point-of-sale, ordering and business workflow systems.",
+      "From website setup and POS solutions to business software and operational systems: the right tools, set up for your business.",
     siteName: "Rein Gavino Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rein Gavino — Developer & Computer Engineer",
+    title: "Rein Gavino — Websites, POS and business systems",
     description:
-      "Fullstack developer based in the Philippines building systems, interfaces, and web applications.",
+      "From website setup and POS solutions to business software and operational systems: the right tools, set up for your business.",
   },
 };
 

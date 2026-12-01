@@ -7,14 +7,14 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Rein Gavino, a 4th-year Computer Engineering student in the Philippines building full-stack web apps: point-of-sale, ordering and business workflow systems.",
+    "Rein Gavino helps businesses turn ideas into organized, functional operations: websites, point-of-sale, business software and operational systems.",
 };
 
 const FACTS = [
   { label: "Studying", value: "BS Computer Engineering, 4th year" },
   { label: "In daily use", value: "Artisan Coffee's POS and inventory" },
   { label: "Building now", value: "RMC2's franchising system" },
-  { label: "Looking for", value: "Junior software roles and contract work" },
+  { label: "Taking on", value: "Websites, POS and business systems" },
 ];
 
 const MILESTONES: Milestone[] = [
