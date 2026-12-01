@@ -8,7 +8,7 @@ import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Rein Gavino for fullstack web applications, contract work, and engineering inquiries.",
+    "Get in touch with Rein Gavino about a website, a POS, business software or an operational system for your business.",
 };
 
 export default function ContactPage() {
@@ -21,7 +21,7 @@ export default function ContactPage() {
               Contact
             </h1>
             <p className="mt-8 max-w-[30rem] text-[clamp(20px,1.8vw,24px)] leading-[1.4] text-ink" data-rise style={{ ["--rise-i" as string]: 1 }}>
-              Open to junior software roles, contracts and good questions. Write a message here or email me directly.
+              Starting a business, or fixing the setup you have? Tell me what you need here, or email me directly.
             </p>
 
             <div className="mt-12" data-rise style={{ ["--rise-i" as string]: 2 }}>

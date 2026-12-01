@@ -53,25 +53,25 @@ export default function Hero() {
         data-rise
         style={{ ["--rise-i" as string]: 4 }}
       >
-        I like the parts nobody sees: the queue between counter and kitchen, the approval between a draft and a
-        sent proposal.
+        Figuring out the right tools, systems and processes shouldn&apos;t make it harder. Let me take that off
+        your plate.
       </p>
 
       <div className="order-1 md:order-none md:col-start-1 md:row-start-3 md:self-end">
         <h1
           id="hero-title"
-          className="display max-w-[15ch] text-[clamp(46px,12.4vw,64px)] text-ink md:text-[clamp(56px,min(6.6vw,11.5svh),116px)]"
+          className="display max-w-[20ch] text-[clamp(46px,12.4vw,64px)] text-ink md:text-[clamp(56px,min(6.6vw,11.5svh),116px)]"
           data-rise
         >
-          Software that runs real businesses.
+          Setting up a business is hard enough.
         </h1>
         <p
           className="mt-6 max-w-[34rem] text-[18px] leading-[1.5] text-ink md:mt-6 md:text-[20px]"
           data-rise
           style={{ ["--rise-i" as string]: 1 }}
         >
-          Rein Gavino builds full-stack web apps: point-of-sale, ordering and workflow systems for real
-          businesses. Pick a screen to look closer.
+          From website setup and POS solutions to business software and operational systems, I help businesses
+          find, set up and implement the right tools. Pick a screen to see one working.
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export default function Hero() {
           </div>
           <p className="mt-4 flex items-center gap-2 text-[15px] text-ink">
             <span aria-hidden className="led inline-block h-2 w-2 rounded-full bg-led" />
-            Open to roles and contract work
+            Taking on new projects
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
             <ArrowButton href={`mailto:${CONTACT_EMAIL}`} icon="up-right">

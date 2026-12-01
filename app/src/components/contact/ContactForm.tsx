@@ -125,7 +125,7 @@ export default function ContactForm() {
           type="text"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          placeholder="A role, a contract, a question"
+          placeholder="A website, a POS, a system"
           className={`${field} h-12`}
         />
       </label>
@@ -137,7 +137,7 @@ export default function ContactForm() {
           rows={6}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="What are you building, and where could I help?"
+          placeholder="What does your business need, and where is it getting stuck?"
           className={`${field} min-h-[160px] resize-y py-3`}
         />
       </label>
